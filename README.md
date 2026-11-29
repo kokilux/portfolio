@@ -1,5 +1,7 @@
 # KOKILUX ARCADE
 
+**Live: https://kokilux.github.io/portfolio/**
+
 太田光紀（kokilux）のゲーム・アプリ紹介ポートフォリオ。レトロアーケード風デザインで、GitHub Pages で公開しています。
 
 - **STAGE 1 GAME** — ブラウザゲーム（ECHO//ABYSS、よるの水族館、星継、EPHÉMÈRE、ASTERIA、1日1本）

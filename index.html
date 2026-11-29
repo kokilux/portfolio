@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOKILUX ARCADE | ゲーム＆アプリのポートフォリオ</title>
+<meta name="description" content="太田光紀（kokilux）のゲーム・アプリを並べた、レトロアーケード風ポートフォリオ。ブラウザゲーム、ボードゲーム、サイト、ツールを紹介します。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 1h2v3h3v2H9v3H7V6H4V4h3z' fill='%23ffe600'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 3D背景 -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<!-- CRTオーバーレイ -->
+<div class="crt" aria-hidden="true"></div>
+
+<!-- ローディング -->
+<div id="loader" role="status" aria-label="読み込み中">
+  <div class="loader-inner">
+    <p class="loader-title">KOKILUX ARCADE</p>
+    <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+    <p class="loader-text">NOW LOADING... <span id="loader-pct">0%</span></p>
+  </div>
+</div>
+
+<!-- HUDヘッダー -->
+<header id="hud">
+  <a class="logo" href="#top">KOKILUX<span class="logo-star">★</span>ARCADE</a>
+  <nav class="hud-nav" aria-label="メニュー">
+    <a href="#game">GAME</a>
+    <a href="#board">BOARD</a>
+    <a href="#site">SITE</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+  <div class="hud-right">
+    <div class="credit" title="コインを入れてみて">CREDIT <span id="credit-num">00</span></div>
+    <button id="hud-coin" type="button" aria-label="コインを入れる">+ COIN</button>
+    <button id="sound-toggle" type="button" aria-label="サウンドのオン・オフ">SOUND: ON</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-kicker">★ PLAYER 1 READY ★</p>
+    <h1 class="hero-title">KOKILUX</h1>
+    <p class="hero-sub">GAME &amp; APP ARCADE</p>
+    <p class="hero-jp">作ったゲームとアプリを並べた、アーケード。</p>
+    <div class="hero-actions">
+      <button id="coin-btn" type="button">INSERT COIN</button>
+      <a href="#game" class="press-start" id="press-start">▶ PRESS START</a>
+    </div>
+    <p class="hero-hint">※ ゲームを遊ぶにはコインが1枚必要です</p>
+    <p class="scroll-hint">▼ SCROLL ▼</p>
+  </section>
+
+  <!-- ティッカー -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <!-- STAGE 1: ゲーム -->
+  <section id="game" class="stage">
+    <div class="stage-head">
+      <span class="stage-no">STAGE 1</span>
+      <h2>ゲーム <span class="stage-en">GAME</span></h2>
+      <p class="stage-desc">ブラウザで遊べる作品たち</p>
+    </div>
+    <div class="grid" id="grid-game"></div>
+  </section>
+
+  <!-- STAGE 2: ボードゲーム -->
+  <section id="board" class="stage">
+    <div class="stage-head">
+      <span class="stage-no">STAGE 2</span>
+      <h2>ボードゲーム <span class="stage-en">BOARD GAME</span></h2>
+      <p class="stage-desc">盤上の駆け引きとAI対局</p>
+    </div>
+    <div class="grid" id="grid-board"></div>
+  </section>
+
+  <!-- STAGE 3: サイト -->
+  <section id="site" class="stage">
+    <div class="stage-head">
+      <span class="stage-no">STAGE 3</span>
+      <h2>サイト <span class="stage-en">SITE</span></h2>
+      <p class="stage-desc">遊べる・作れるWebサイト</p>
+    </div>
+    <div class="grid" id="grid-site"></div>
+  </section>
+
+  <!-- STAGE 4: ツール（施錠） -->
+  <section id="tool" class="stage">
+    <div class="stage-head">
+      <span class="stage-no">STAGE 4</span>
+      <h2>ツール <span class="stage-en">TOOL</span></h2>
+      <p class="stage-desc">研究・日常のための道具たち</p>
+    </div>
+    <div id="locked-area">
+      <div class="locked-cabinet" id="locked-cabinet">
+        <svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="3" y="7" width="10" height="7" fill="#ffe600"/>
+          <rect x="5" y="3" width="6" height="4" fill="none" stroke="#ffe600" stroke-width="2"/>
+          <rect x="7" y="9" width="2" height="3" fill="#0a0a1a"/>
+        </svg>
+        <p class="locked-title">LOCKED</p>
+        <p class="locked-desc">このエリアは施錠されています</p>
+        <button id="unlock-btn" type="button">ENTER PASSCODE</button>
+      </div>
+    </div>
+    <div class="grid" id="grid-tool" hidden></div>
+  </section>
+
+  <!-- FINAL STAGE: ABOUT -->
+  <section id="about" class="stage">
+    <div class="stage-head">
+      <span class="stage-no">FINAL STAGE</span>
+      <h2>プレイヤーデータ <span class="stage-en">ABOUT</span></h2>
+      <p class="stage-desc">作っている人について</p>
+    </div>
+    <div class="about-wrap">
+      <div class="player-card">
+        <p class="player-card-title">PLAYER DATA</p>
+        <dl class="player-data">
+          <div><dt>NAME</dt><dd>KOKI OTA（太田光紀）</dd></div>
+          <div><dt>BASE</dt><dd>TOKYO, JAPAN</dd></div>
+          <div><dt>GITHUB</dt><dd><a href="https://github.com/kokilux" target="_blank" rel="noopener">@kokilux</a></dd></div>
+          <div><dt>GAMES SHIPPED</dt><dd>10+</dd></div>
+          <div><dt>REPOS</dt><dd>43</dd></div>
+        </dl>
+        <p class="player-quote">「作って、遊んでもらって、初めて完成する。」</p>
+      </div>
+      <div class="skills">
+        <p class="player-card-title">POWER-UPS</p>
+        <ul class="skill-list">
+          <li><span class="skill-name">TypeScript</span><span class="stat-bar"><span class="stat-fill" data-level="90"></span></span><span class="skill-lv">LV.90</span></li>
+          <li><span class="skill-name">React</span><span class="stat-bar"><span class="stat-fill" data-level="85"></span></span><span class="skill-lv">LV.85</span></li>
+          <li><span class="skill-name">Python</span><span class="stat-bar"><span class="stat-fill" data-level="80"></span></span><span class="skill-lv">LV.80</span></li>
+          <li><span class="skill-name">Three.js / Canvas</span><span class="stat-bar"><span class="stat-fill" data-level="75"></span></span><span class="skill-lv">LV.75</span></li>
+          <li><span class="skill-name">Supabase</span><span class="stat-bar"><span class="stat-fill" data-level="65"></span></span><span class="skill-lv">LV.65</span></li>
+          <li><span class="skill-name">Go</span><span class="stat-bar"><span class="stat-fill" data-level="60"></span></span><span class="skill-lv">LV.60</span></li>
+          <li><span class="skill-name">Dart / Flutter</span><span class="stat-bar"><span class="stat-fill" data-level="55"></span></span><span class="skill-lv">LV.55</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-main">© 2026 KOKILUX — ALL RIGHTS RESERVED</p>
+  <p class="footer-sub">
+    <a href="https://github.com/kokilux" target="_blank" rel="noopener">GITHUB</a>
+    <span class="footer-dot">・</span> MADE WITH ♥ IN TOKYO
+    <span class="footer-dot">・</span> <button type="button" class="secret-link" id="secret-link" aria-label="ひみつの入口">?</button>
+  </p>
+</footer>
+
+<!-- トースト通知 -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- パスコードモーダル -->
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box" id="modal-box">
+    <p class="modal-title" id="modal-title">PASSCODE REQUIRED</p>
+    <p class="modal-desc">4桁のパスコードを入力してください</p>
+    <input type="password" id="passcode-input" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="パスコード">
+    <div class="modal-btns">
+      <button id="passcode-ok" type="button">ENTER</button>
+      <button id="passcode-cancel" type="button">CANCEL</button>
+    </div>
+    <p class="modal-msg" id="passcode-msg" aria-live="polite"></p>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

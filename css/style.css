@@ -231,10 +231,10 @@ main { position: relative; z-index: 1; }
 }
 .hero-actions {
   margin-top: 42px;
-  display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
+  display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: center;
 }
 #coin-btn, .press-start {
-  min-height: 56px;
+  height: 56px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -61,8 +61,13 @@
      （ポップアップブロック時は同タブで開くフォールバック付き）
      ========================================================== */
   function openURL(url) {
-    const win = window.open(url, "_blank", "noopener");
-    if (!win) window.location.href = url;
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[target="_blank"]');

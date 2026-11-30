@@ -529,7 +529,8 @@
         .from(".hero-title", { scale: 0.6, opacity: 0, duration: 0.7, ease: "back.out(1.6)" }, "-=0.2")
         .from(".hero-sub", { y: 20, opacity: 0, duration: 0.5 }, "-=0.3")
         .from(".hero-jp", { y: 20, opacity: 0, duration: 0.5 }, "-=0.3")
-        .from(".hero-actions > *", { y: 24, opacity: 0, duration: 0.5, stagger: 0.12 }, "-=0.2")
+        // ボタンを個別に動かすと、一方だけが上下にずれた状態になるため親ごと動かす
+        .from(".hero-actions", { y: 24, opacity: 0, duration: 0.5, clearProps: "transform" }, "-=0.2")
         .from(".hero-hint", { opacity: 0, duration: 0.5 }, "-=0.2")
         .from(".scroll-hint", { opacity: 0, duration: 0.5 }, "-=0.1");
     }

@@ -168,7 +168,7 @@ const PROJECTS = {
       desc: "器や生活道具を写真とともに記録し、「いつ・どんな場面で使ったか」を振り返るWebアプリ。",
       tech: ["HTML", "JavaScript"],
       thumb: "assets/thumb-kurashi.jpg",
-      play: null,
+      play: "https://kurashi-no-tana.vercel.app/",
       github: "https://github.com/kokilux/kurashi-no-tana"
     },
     {

@@ -57,8 +57,8 @@
   });
 
   /* ==========================================================
-     外部リンクを確実に開く
-     （ポップアップブロック時は同タブで開くフォールバック付き）
+     PLAY はクレジットを消費して新しいタブで開く。
+     それ以外の外部リンクはブラウザの通常の動作に任せる。
      ========================================================== */
   function openURL(url) {
     const a = document.createElement("a");
@@ -70,11 +70,10 @@
     a.remove();
   }
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[target="_blank"]');
+    const a = e.target.closest('a.play[target="_blank"]');
     if (!a) return;
     e.preventDefault();
-    if (a.classList.contains("play")) tryPlay(a.href);
-    else openURL(a.href);
+    tryPlay(a.href);
   });
 
   /* ==========================================================

@@ -182,6 +182,30 @@ const PROJECTS = {
       thumb: "assets/thumb-labiru.jpg",
       play: "https://kokilux.github.io/vr-lab/",
       github: "https://github.com/kokilux/vr-lab"
+    },
+    {
+      id: "stock-predict",
+      no: "04",
+      title: "stock-predict",
+      jp: "株価予測ダッシュボード",
+      genre: "デイトレーダー支援",
+      desc: "東証プライム銘柄のスクリーニング／バックテスト研究。J.A.R.V.I.S.風デイトレーダーダッシュボード搭載。",
+      tech: ["Python", "Jupyter", "JavaScript"],
+      thumb: "assets/thumb-stock.jpg",
+      play: "https://kokilux.github.io/stock-predict/",
+      github: "https://github.com/kokilux/stock-predict"
+    },
+    {
+      id: "soccer",
+      no: "05",
+      title: "PLAYBOOK",
+      jp: "Mickey Football Club",
+      genre: "チーム運営アプリ",
+      desc: "フットサル・ソサイチのチーム運営アプリ。イベント募集、参加者・キャンセル待ち、試合結果、経費精算をまとめる。",
+      tech: ["JavaScript", "Node.js"],
+      thumb: "assets/thumb-soccer.jpg",
+      play: "https://soccer-liard-theta.vercel.app/#dashboard",
+      github: "https://github.com/kokilux/soccer_dashboard"
     }
   ]
 };

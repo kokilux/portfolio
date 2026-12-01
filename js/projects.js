@@ -192,7 +192,7 @@ const PROJECTS = {
       desc: "東証プライム銘柄のスクリーニング／バックテスト研究。J.A.R.V.I.S.風デイトレーダーダッシュボード搭載。",
       tech: ["Python", "Jupyter", "JavaScript"],
       thumb: "assets/thumb-stock.jpg",
-      play: "https://kokilux.github.io/stock-predict/",
+      play: "https://stock-predict-live-api.vercel.app/",
       github: "https://github.com/kokilux/stock-predict"
     },
     {

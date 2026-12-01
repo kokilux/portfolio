@@ -206,6 +206,30 @@ const PROJECTS = {
       thumb: "assets/thumb-soccer.jpg",
       play: "https://soccer-liard-theta.vercel.app/#dashboard",
       github: "https://github.com/kokilux/soccer_dashboard"
+    },
+    {
+      id: "betnote",
+      no: "06",
+      title: "BETNOTE",
+      jp: "ベット記録ツール",
+      genre: "収支トラッカー",
+      desc: "ベットと収支を端末内で記録。手法ごとのベット目安、セッションの損益や履歴を振り返れるダッシュボード。",
+      tech: ["HTML", "CSS", "JavaScript"],
+      thumb: "assets/thumb-betnote.jpg",
+      play: "https://kokilux.github.io/casino/",
+      github: "https://github.com/kokilux/casino"
+    },
+    {
+      id: "stylistai",
+      no: "07",
+      title: "stylistai",
+      jp: "AI パーソナルスタイリスト",
+      genre: "デジタルワードローブ",
+      desc: "持っている服をデジタル化し、AIが着こなしを提案。ワードローブからコーデを組み立てるスタイリングアプリ。",
+      tech: ["Next.js", "TypeScript", "AI"],
+      thumb: "assets/thumb-stylistai.jpg",
+      play: "https://stylistai-sooty.vercel.app/",
+      github: "https://github.com/kokilux/stylistai"
     }
   ]
 };
